@@ -22,13 +22,16 @@ class CheckController @Autowired() (
              @RequestBody body: CheckBody
            ): CheckResponse =
     company match {
-      case "freshmag" if sdo == "090" && body.data.nonEmpty =>
+      case "comp1" if sdo == "090" && body.data.nonEmpty =>
         CheckResponse("Check passed", true)
       case _ =>
         CheckResponse("Check failed", false)
     }
 
 
+  @GetMapping(
+    path = Array("/users")
+  )
   def getUsers: ResponseEntity[List[UserResponse]] =
     userService.findAll().map(u => UserResponse(u.id, u.name, u.email)) match
       case Nil => ResponseEntity.notFound().build()
