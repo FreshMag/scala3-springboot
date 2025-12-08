@@ -1,12 +1,17 @@
 package io.github.springscala.controllers
 
 import io.github.springscala.controllers.CheckController.{CheckBody, CheckResponse}
-import org.springframework.http.MediaType
+import io.github.springscala.domain.api.UserResponse
+import io.github.springscala.service.UserService
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.http.{MediaType, ResponseEntity}
 import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping(Array("/api"))
-class CheckController {
+class CheckController @Autowired() (
+                                   private val userService: UserService
+                                   ) {
 
   @PostMapping(
     path = Array("/check/{company}/{sdo}"),
@@ -22,6 +27,13 @@ class CheckController {
       case _ =>
         CheckResponse("Check failed", false)
     }
+
+
+  def getUsers: ResponseEntity[List[UserResponse]] =
+    userService.findAll().map(u => UserResponse(u.id, u.name, u.email)) match
+      case Nil => ResponseEntity.notFound().build()
+      case users => ResponseEntity.ok(users)
+
 }
 
 object CheckController {

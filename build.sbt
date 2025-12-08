@@ -12,8 +12,11 @@ libraryDependencies ++= Seq(
   "org.springframework.boot" % "spring-boot-starter-web" % springBootVersion,
   "org.springframework.boot" % "spring-boot-starter-jdbc" % springBootVersion,
   "org.springframework.boot" % "spring-boot-starter-data-jdbc" % springBootVersion,
+  "org.springframework.boot" % "spring-boot-starter-data-jpa" % springBootVersion,
   "org.springframework.boot" % "spring-boot-starter-test" % springBootVersion % Test,
-  "com.h2database" % "h2" % "2.4.240" % Runtime
+  "org.junit.jupiter" % "junit-jupiter-api" % "5.4.0" % Test,
+  "com.h2database" % "h2" % "2.4.240" % Runtime,
+  "org.hibernate" % "hibernate-core" % "6.5.2.Final",
 )
 
 javacOptions ++= Seq(
