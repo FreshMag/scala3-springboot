@@ -4,24 +4,28 @@ import io.github.springscala.dao.UserDao
 import io.github.springscala.domain.model.User
 import org.junit.jupiter.api.Assertions.{assertEquals, assertThrows}
 import org.junit.jupiter.api.Test
+import org.scalatest.matchers.must.Matchers.be
+import org.scalatest.matchers.should.Matchers.{an, shouldBe}
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.dao.IncorrectUpdateSemanticsDataAccessException
 import org.springframework.test.context.ActiveProfiles
 
 import java.util.UUID
 
 @SpringBootTest(
-  webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
   classes = Array(classOf[Application])
 )
+@AutoConfigureMockMvc
 @ActiveProfiles(Array("test"))
-class UserDaoTest @Autowired()(
-                                val userDao: UserDao
-                              ) {
+class UserDaoSpec extends ScalaTestSpring {
+  @Autowired
+  val userDao: UserDao = null
 
-  @Test
-  def shouldInsertUsersAndFilterByName(): Unit = {
+  behavior of "UserDao"
+
+  it should "InsertUsersAndFilterByName" in {
     userDao.save(User(name = "John"))
     userDao.save(User(name = "Jane"))
     userDao.save(User(name = "Mary"))
@@ -30,27 +34,23 @@ class UserDaoTest @Autowired()(
     val user2 = userDao.findByName("Jane")
     val user3 = userDao.findByName("Mary")
 
-    assertEquals("John", user1.head.name)
-    assertEquals("Jane", user2.head.name)
-    assertEquals("Mary", user3.head.name)
+    user1.head.name shouldBe "John"
+    user2.head.name shouldBe "Jane"
+    user3.head.name shouldBe "Mary"
   }
 
 
-  @Test
-  def shouldUpdateUser(): Unit = {
+  it should "UpdateUser" in {
     val user = userDao.save(User(name = "John"))
     val updatedUser = userDao.save(user.copy(name = "Jane"))
 
-    assertEquals("Jane", updatedUser.name)
+    updatedUser.name shouldBe "Jane"
   }
 
 
-  @Test
-  def shouldFailTryingToUpdateUserThatDoesntExists(): Unit = {
-    assertThrows(
-      classOf[IncorrectUpdateSemanticsDataAccessException],
-      () => userDao.save(User(id = UUID.randomUUID(), name = "John"))
-    )
+  it should "FailTryingToUpdateUserThatDoesntExists" in {
+    an [IncorrectUpdateSemanticsDataAccessException] should be thrownBy:
+      userDao.save(User(id = UUID.randomUUID(), name = "John"))
   }
 
 }
