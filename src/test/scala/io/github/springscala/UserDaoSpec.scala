@@ -2,8 +2,6 @@ package io.github.springscala
 
 import io.github.springscala.dao.UserDao
 import io.github.springscala.domain.model.User
-import org.junit.jupiter.api.Assertions.{assertEquals, assertThrows}
-import org.junit.jupiter.api.Test
 import org.scalatest.matchers.must.Matchers.be
 import org.scalatest.matchers.should.Matchers.{an, shouldBe}
 import org.springframework.beans.factory.annotation.Autowired
